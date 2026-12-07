@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="個人事業主・店舗・中小企業向け。AIを活用した、低価格・短納期・スマホで見やすいホームページ制作。">
+<meta name="theme-color" content="#10233f">
+<title>〇〇制作室｜伝わるホームページを、速く・手軽に。</title>
+<style>
+:root{
+  --navy:#10233f;--navy2:#19395f;--blue:#3977bd;--sky:#eaf3fb;
+  --ink:#203047;--muted:#64748b;--line:#e4eaf1;--paper:#fff;
+  --soft:#f6f9fc;--accent:#e8b968;--radius:22px;
+  --shadow:0 18px 55px rgba(16,35,63,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--paper);line-height:1.85;letter-spacing:.02em}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+.container{width:min(1100px,calc(100% - 40px));margin:auto}
+header{height:74px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(228,234,241,.8)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;color:var(--navy);font-size:17px;letter-spacing:.04em}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:17px}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:700;color:#506078}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px;font-weight:750;font-size:14px;transition:.25s;box-shadow:0 7px 18px rgba(16,35,63,.14)}
+.nav-cta:hover,.btn:hover{background:var(--blue);transform:translateY(-2px)}
+.menu-toggle{display:none;background:none;border:0;color:var(--navy);font-size:25px;padding:8px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#f7faff 0%,#edf4fb 58%,#e4eef8 100%);padding:88px 0 82px}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero:before{width:440px;height:440px;background:rgba(255,255,255,.55);right:-140px;top:-220px}
+.hero:after{width:300px;height:300px;border:1px solid rgba(57,119,189,.14);right:7%;bottom:-210px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--accent)}
+h1{font-size:clamp(34px,5vw,57px);line-height:1.35;letter-spacing:-.045em;color:var(--navy);margin:19px 0 20px;font-weight:900}
+h1 em{font-style:normal;color:var(--blue);position:relative}
+.hero-lead{font-size:16px;color:#52647b;max-width:530px;margin:0 0 30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{padding:15px 24px;font-size:14px}
+.btn-light{background:#fff;color:var(--navy);border:1px solid #dce6f0;box-shadow:none}
+.btn-light:hover{color:#fff}
+.micro{font-size:11px;color:#718096;margin-top:16px}
+.hero-visual{min-height:355px;position:relative;display:grid;place-items:center}
+.browser{width:min(100%,420px);background:#fff;border-radius:18px;box-shadow:0 28px 70px rgba(28,62,99,.18);overflow:hidden;transform:rotate(2deg);border:1px solid #e5ebf2}
+.browser-top{height:38px;background:#f7f9fc;border-bottom:1px solid #e9eef4;display:flex;align-items:center;padding:0 14px;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:#cbd5e1}
+.browser-url{margin-left:9px;background:#fff;border:1px solid #e8edf3;border-radius:5px;height:17px;flex:1}
+.mock-site{padding:22px 24px 24px;background:linear-gradient(145deg,#fff,#f4f8fc)}
+.mock-nav{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:800;color:var(--navy)}
+.mock-logo{width:68px;height:8px;background:var(--navy);border-radius:8px}
+.mock-menu{display:flex;gap:9px}.mock-menu i{width:19px;height:4px;background:#cbd6e2;border-radius:5px}
+.mock-copy{padding:28px 0 20px;width:70%}
+.mock-copy b{display:block;width:100%;height:12px;border-radius:5px;background:#18395f;margin:0 0 9px}
+.mock-copy b:nth-child(2){width:78%}
+.mock-copy span{display:block;width:85%;height:5px;border-radius:5px;background:#d7e0ea;margin-top:14px}
+.mock-copy span:last-child{width:60%;margin-top:7px}
+.mock-button{width:94px;height:23px;background:#3977bd;border-radius:20px;margin-top:17px}
+.mock-image{position:absolute;width:38%;height:125px;right:24px;top:125px;border-radius:12px;background:linear-gradient(145deg,#dceaf6,#a9c6df);display:grid;place-items:center;color:#fff;font-size:42px}
+.mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:5px}
+.mock-cards span{height:45px;background:#fff;border:1px solid #e7edf4;border-radius:7px}
+.float-note{position:absolute;left:-2px;bottom:30px;background:#fff;border:1px solid #e8eef5;border-radius:13px;padding:12px 16px;box-shadow:var(--shadow);font-size:12px;font-weight:800;color:var(--navy);transform:rotate(-3deg)}
+.float-note strong{color:#2d8b72}
+.trust-strip{background:var(--navy);color:#fff;padding:19px 0}
+.trust-inner{display:flex;justify-content:center;gap:clamp(18px,5vw,65px);flex-wrap:wrap;font-size:12px;font-weight:700;color:#dbe6f2}
+.trust-inner span{display:flex;align-items:center;gap:8px}.trust-inner b{color:var(--accent);font-size:16px}
+section{padding:88px 0}
+.section-head{text-align:center;max-width:650px;margin:0 auto 45px}
+.kicker{font-size:11px;color:var(--blue);font-weight:850;letter-spacing:.16em}
+h2{font-size:clamp(26px,3.5vw,37px);line-height:1.4;color:var(--navy);margin:8px 0 12px;letter-spacing:-.035em}
+.section-head p{font-size:14px;color:var(--muted);margin:0}
+.pain{background:#fff}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain-card{padding:23px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;gap:13px;align-items:flex-start}
+.pain-icon{flex:0 0 38px;height:38px;border-radius:12px;background:#eef4fa;display:grid;place-items:center;font-size:18px}
+.pain-card p{font-size:14px;font-weight:700;margin:3px 0 0;line-height:1.65}
+.solution{background:var(--soft)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:#fff;border:1px solid #e8eef4;border-radius:var(--radius);padding:28px 25px;box-shadow:0 8px 28px rgba(16,35,63,.035)}
+.feature-num{font-size:12px;color:var(--blue);font-weight:900;letter-spacing:.12em}
+.feature-icon{width:54px;height:54px;border-radius:16px;background:var(--sky);display:grid;place-items:center;font-size:25px;margin:18px 0}
+.feature h3{font-size:18px;color:var(--navy);margin:0 0 10px}
+.feature p{font-size:13px;color:var(--muted);margin:0}
+.feature strong{color:var(--blue)}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.flow-card{position:relative;text-align:center;padding:10px 20px}
+.flow-number{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:850;box-shadow:0 0 0 8px #edf3f9}
+.flow-card h3{color:var(--navy);font-size:17px;margin:0 0 8px}
+.flow-card p{font-size:13px;color:var(--muted);margin:0}
+.flow-arrow{position:absolute;right:-22px;top:24px;color:#a8bacd;font-size:21px}
+.pricing{background:var(--soft)}
+.price-wrap{max-width:850px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;position:relative}
+.price-card.recommend{border:2px solid var(--blue);box-shadow:var(--shadow)}
+.recommend-label{position:absolute;top:-13px;right:22px;background:var(--blue);color:#fff;border-radius:20px;padding:4px 13px;font-size:10px;font-weight:800}
+.price-card h3{color:var(--navy);font-size:18px;margin:0}
+.price-desc{font-size:12px;color:var(--muted);margin:5px 0 18px}
+.price{font-size:36px;font-weight:900;color:var(--navy);letter-spacing:-.04em}
+.price small{font-size:13px;font-weight:700;letter-spacing:0}
+.price-note{font-size:11px;color:var(--muted);margin:0 0 19px}
+.price-list{list-style:none;padding:17px 0 0;margin:0;border-top:1px solid var(--line)}
+.price-list li{font-size:13px;padding:5px 0;color:#45566d}
+.price-list li:before{content:"✓";color:#2b9475;font-weight:900;margin-right:9px}
+.price-foot{max-width:850px;margin:18px auto 0;font-size:11px;color:var(--muted);text-align:center}
+.faq-list{max-width:800px;margin:auto;display:grid;gap:11px}
+details{border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:17px 28px 17px 0;color:var(--navy);font-weight:750;font-size:14px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";position:absolute;right:0;top:15px;color:var(--blue);font-size:20px;font-weight:400}
+details[open] summary:after{content:"−"}
+.answer{padding:0 0 18px;color:var(--muted);font-size:13px}
+.contact{background:linear-gradient(130deg,#10233f,#1c416b);color:#fff;text-align:center;padding:78px 0}
+.contact .kicker{color:#a9c9e9}
+.contact h2{color:#fff}
+.contact p{color:#d1deeb;font-size:14px;max-width:570px;margin:0 auto 26px}
+.contact .btn{background:#fff;color:var(--navy);box-shadow:none}
+.contact .btn:hover{background:#eaf3fb}
+.contact-small{font-size:11px!important;color:#afc1d4!important;margin:16px auto 0!important}
+footer{background:#0b1a2e;color:#b7c5d5;padding:27px 0;font-size:11px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.footer-brand{font-size:14px;font-weight:850;color:#fff}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:760px){
+ .container{width:min(100% - 34px,560px)}
+ header{height:66px}.nav-links{display:none;position:absolute;left:0;right:0;top:66px;background:#fff;padding:18px 24px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:13px}
+ .nav-links.open{display:flex}.nav-links a{padding:8px 0}.nav-cta{display:none}.menu-toggle{display:block}
+ .hero{padding:58px 0 50px}.hero-grid{grid-template-columns:1fr;gap:15px}.hero-copy{text-align:center}.hero .eyebrow{justify-content:center}
+ h1{font-size:clamp(34px,9vw,46px);margin:15px 0}.hero-lead{font-size:14px;margin:0 auto 23px}.hero-actions{justify-content:center}.btn{width:100%;max-width:310px;padding:15px 18px}
+ .hero-visual{min-height:285px;margin:2px 5px 0}.browser{max-width:370px}.float-note{left:0;bottom:15px;font-size:10px}
+ .trust-strip{padding:16px 0}.trust-inner{gap:9px 20px;font-size:10px}
+ section{padding:66px 0}.section-head{margin-bottom:30px}.section-head p{font-size:13px}
+ .pain-grid{grid-template-columns:1fr;gap:10px}.pain-card{padding:15px 16px}.features{grid-template-columns:1fr;gap:12px}.feature{padding:23px}
+ .feature-icon{margin:13px 0}.flow-grid{grid-template-columns:1fr;gap:30px}.flow-card{padding:4px 15px}.flow-arrow{display:none}
+ .price-wrap{grid-template-columns:1fr;gap:20px}.price-card{padding:24px}.price-card.recommend{margin-top:7px}
+ .contact{padding:65px 0}.footer-inner{justify-content:center;text-align:center;flex-direction:column;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="〇〇制作室 トップ"><span class="brand-mark">✦</span>〇〇制作室</a>
+    <nav class="nav-links" id="navLinks" aria-label="メインメニュー">
+      <a href="#features">選ばれる理由</a><a href="#flow">制作の流れ</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+    </nav>
+    <a class="nav-cta" href="#contact">無料で相談する <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="メニューを開く" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">WEB DESIGN FOR YOUR BUSINESS</div>
+      <h1>伝わるホームページを、<br><em>速く・手軽に。</em></h1>
+      <p class="hero-lead">AIと最新の制作技術を活用して、あなたの事業の魅力がきちんと伝わるホームページを。わかりやすい料金と丁寧な対応で、はじめての方も安心です。</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">まずは無料で相談する <span>→</span></a>
+        <a class="btn btn-light" href="#price">料金の目安を見る</a>
+      </div>
+      <p class="micro">相談だけでも大歓迎です。無理な営業はいたしません。</p>
+    </div>
+    <div class="hero-visual" aria-label="ホームページのデザインイメージ">
+      <div class="browser">
+        <div class="browser-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="browser-url"></div></div>
+        <div class="mock-site">
+          <div class="mock-nav"><span class="mock-logo"></span><span class="mock-menu"><i></i><i></i><i></i></span></div>
+          <div class="mock-copy"><b></b><b></b><span></span><span></span><div class="mock-button"></div></div>
+          <div class="mock-image">✦</div>
+          <div class="mock-cards"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="float-note">✓ <strong>スマホでも</strong> 見やすく、使いやすく。</div>
+    </div>
+  </div>
+</section>
+<div class="trust-strip"><div class="container trust-inner"><span><b>✓</b> 最短3日で納品</span><span><b>✓</b> 1万円台から</span><span><b>✓</b> スマホ表示に対応</span><span><b>✓</b> はじめてでも安心</span></div></div>
+
+<section class="pain">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">YOUR CONCERNS</div><h2>こんなお悩み、ありませんか？</h2><p>ホームページが必要だと思っていても、こんな理由で後回しになっていませんか。</p></div>
+    <div class="pain-grid">
+      <div class="pain-card reveal"><span class="pain-icon">💭</span><p>ホームページを作りたいけれど、何から始めればいいかわからない</p></div>
+      <div class="pain-card reveal"><span class="pain-icon">💰</span><p>制作会社に見積もりを頼んだら、予算を大きく超えてしまった</p></div>
+      <div class="pain-card reveal"><span class="pain-icon">⏰</span><p>忙しくて準備に時間をかけられず、公開が先延ばしになっている</p></div>
+      <div class="pain-card reveal"><span class="pain-icon">📱</span><p>スマホで見たときに、読みやすいページにしたい</p></div>
+      <div class="pain-card reveal"><span class="pain-icon">🧭</span><p>専門用語が多く、説明を聞いてもよくわからない</p></div>
+      <div class="pain-card reveal"><span class="pain-icon">🤝</span><p>気軽に相談できて、きちんと対応してくれる人に頼みたい</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="solution" id="features">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">WHY CHOOSE US</div><h2>選ばれる3つの理由</h2><p>必要な品質は大切に。余計なコストや待ち時間は、できる限り減らします。</p></div>
+    <div class="features">
+      <article class="feature reveal"><div class="feature-num">01 / SPEED</div><div class="feature-icon">⚡</div><h3>最短3日のスピード納品</h3><p>AIと新しい制作技術を上手に活用し、作業を効率化。ご希望や素材がそろってから、<strong>最短3日</strong>での納品を目指します。</p></article>
+      <article class="feature reveal"><div class="feature-num">02 / FAIR PRICE</div><div class="feature-icon">✦</div><h3>1万円台からの明快な料金</h3><p>必要な内容にしぼった制作で、手の届きやすい価格を実現。大きな初期費用をかけずに、事業の情報発信を始められます。</p></article>
+      <article class="feature reveal"><div class="feature-num">03 / MOBILE FIRST</div><div class="feature-icon">📱</div><h3>スマホで見やすいデザイン</h3><p>スマホから見る方にも、情報がすっと伝わるように設計。文字の大きさやボタンの押しやすさにも配慮します。</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">HOW IT WORKS</div><h2>制作の流れは、かんたん3ステップ</h2><p>難しい準備は必要ありません。ひとつずつ、わかりやすく進めます。</p></div>
+    <div class="flow-grid">
+      <article class="flow-card reveal"><div class="flow-number">01</div><h3>お問い合わせ・ご相談</h3><p>作りたいページやお悩み、ご予算などを気軽にお聞かせください。内容が決まっていなくても大丈夫です。</p><span class="flow-arrow">→</span></article>
+      <article class="flow-card reveal"><div class="flow-number">02</div><h3>内容の確認・制作</h3><p>掲載する内容やデザインを確認しながら制作します。必要な情報や素材も、わかりやすくご案内します。</p><span class="flow-arrow">→</span></article>
+      <article class="flow-card reveal"><div class="flow-number">03</div><h3>ご確認・納品</h3><p>完成したページをご確認いただき、必要な調整を行って納品。公開まで安心して進められるようサポートします。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="price">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">PRICE GUIDE</div><h2>料金プランの目安</h2><p>ご希望に合わせて、必要な分だけ。まずは気軽にご相談ください。</p></div>
+    <div class="price-wrap">
+      <article class="price-card reveal"><h3>シンプルプラン</h3><p class="price-desc">まずは必要な情報を1ページにまとめたい方へ</p><div class="price">¥15,000<small>〜（税込）</small></div><p class="price-note">内容・分量によりお見積もりします</p><ul class="price-list"><li>1ページのホームページ</li><li>スマホで見やすい表示</li><li>基本的なお問い合わせ案内</li><li>公開前の内容確認</li></ul></article>
+      <article class="price-card recommend reveal"><span class="recommend-label">おすすめ</span><h3>スタンダードプラン</h3><p class="price-desc">サービスやお店の魅力をしっかり伝えたい方へ</p><div class="price">¥30,000<small>〜（税込）</small></div><p class="price-note">内容・ページ数によりお見積もりします</p><ul class="price-list"><li>複数の内容を整理したページ構成</li><li>スマホで見やすい表示</li><li>お問い合わせへの案内を設置</li><li>文章・見せ方のご相談</li></ul></article>
+    </div>
+    <p class="price-foot">※上記は料金の目安です。写真・文章の準備、独自ドメイン、サーバー、追加機能などは内容により別途費用がかかる場合があります。ご依頼前に必ず総額をご案内します。継続費用の有無も事前にご説明します。</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal"><div class="kicker">FAQ</div><h2>よくある質問</h2><p>初めてホームページを作る方から、よくいただく質問をまとめました。</p></div>
+    <div class="faq-list">
+      <details class="reveal"><summary>パソコンやWebに詳しくなくても大丈夫ですか？</summary><div class="answer">もちろん大丈夫です。専門用語をできるだけ使わず、必要なことをひとつずつご説明します。わからないことは遠慮なくお尋ねください。</div></details>
+      <details class="reveal"><summary>本当に最短3日で完成しますか？</summary><div class="answer">内容やページの規模、確認・修正の回数、必要な素材がそろうタイミングによって変わります。3日は目安であり、事前にスケジュールを確認してから着手します。</div></details>
+      <details class="reveal"><summary>文章や写真を用意できていなくても依頼できますか？</summary><div class="answer">まずはご相談ください。必要な情報を整理するお手伝いをします。写真や文章の作成・準備をどこまで対応できるかは、ご依頼内容に合わせてご案内します。</div></details>
+      <details class="reveal"><summary>公開した後に、追加料金や毎月の費用はかかりますか？</summary><div class="answer">制作料金以外に、ドメインやサーバーなどの利用料が必要になる場合があります。内容と金額を事前にお伝えし、ご納得いただいてから進めます。</div></details>
+      <details class="reveal"><summary>修正をお願いすることはできますか？</summary><div class="answer">はい。どこまでの修正が料金に含まれるかはプランや内容によって異なります。制作開始前に、修正回数や追加費用の条件を明確にします。</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container reveal">
+    <div class="kicker">LET'S TALK</div>
+    <h2>まずは、気軽にお話ししませんか。</h2>
+    <p>「こんなページを作れる？」「予算内でできる？」といった相談だけでも大歓迎です。あなたの事業に合った方法を、一緒に考えます。</p>
+    <!-- 公開前に href を実際のお問い合わせ先（メール・フォーム・SNS等）へ変更してください -->
+    <a class="btn" href="mailto:hello@example.com?subject=ホームページ制作のご相談">お問い合わせ・無料相談はこちら <span>↗</span></a>
+    <p class="contact-small">通常、内容を確認のうえ順次ご返信いたします。</p>
+  </div>
+</section>
+</main>
+<footer><div class="container footer-inner"><div class="footer-brand">✦ 〇〇制作室</div><div>伝わるホームページを、AI活用で驚くほど速く・手軽に。</div><div>© 2026 〇〇制作室. All rights reserved.</div></div></footer>
+<script>
+(() => {
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.textContent = isOpen ? '×' : '☰';
+  });
+  links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = '☰';
+  }));
+
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    items.forEach(item => observer.observe(item));
+  } else {
+    items.forEach(item => item.classList.add('visible'));
+  }
+})();
+</script>
+</body>
+</html>
