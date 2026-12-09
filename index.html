@@ -515,80 +515,25 @@ h2{
   box-shadow:var(--shadow)
 }
 .work-preview{
-  height:205px;
+  height:220px;
   position:relative;
   overflow:hidden;
-  display:grid;
-  place-items:center;
-  padding:20px;
-  background:linear-gradient(145deg,#edf4fb,#dce9f5)
+  background:#e9eef3
 }
-.work-preview.cafe{
-  background:linear-gradient(145deg,#f3e9dc,#e5d1b9)
-}
-.work-preview.salon{
-  background:linear-gradient(145deg,#f1eaf0,#d9cbdc)
-}
-.work-preview.clinic{
-  background:linear-gradient(145deg,#e6f1ed,#c9dfd6)
-}
-.preview-window{
-  width:88%;
-  height:150px;
-  background:#fff;
-  border-radius:10px;
-  overflow:hidden;
-  box-shadow:0 12px 30px rgba(16,35,63,.13);
-  transform:rotate(-2deg);
-  border:1px solid rgba(255,255,255,.8)
-}
-.preview-top{
-  height:17px;
-  background:#f4f6f9;
-  border-bottom:1px solid #e8edf2;
-  display:flex;
-  align-items:center;
-  gap:4px;
-  padding:0 8px
-}
-.preview-top i{
-  width:4px;
-  height:4px;
-  border-radius:50%;
-  background:#bdc9d6
-}
-.preview-body{padding:15px 16px}
-.preview-title{
-  width:55%;
-  height:8px;
-  background:var(--navy);
-  border-radius:5px;
-  margin-bottom:9px
-}
-.preview-line{
-  width:80%;
-  height:4px;
-  background:#d8e1ea;
-  border-radius:5px;
-  margin:6px 0
-}
-.preview-line.short{width:55%}
-.preview-block{
+.work-preview a{
+  display:block;
   width:100%;
-  height:48px;
-  border-radius:6px;
-  background:linear-gradient(120deg,#d9e8f4,#b6cce0);
-  margin-top:12px
+  height:100%
 }
-.cafe .preview-block{
-  background:linear-gradient(120deg,#d8b99b,#a77e5e)
+.work-preview img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .45s ease
 }
-.salon .preview-block{
-  background:linear-gradient(120deg,#dfd0df,#b69eb9)
-}
-.clinic .preview-block{
-  background:linear-gradient(120deg,#c7e0d5,#8bb8a4)
-}
+.work-card:hover .work-preview img{transform:scale(1.045)}
 .sample-label{
   position:absolute;
   top:13px;
@@ -944,7 +889,7 @@ footer{
     grid-template-columns:1fr;
     gap:16px
   }
-  .work-preview{height:190px}
+  .work-preview{height:200px}
 
   .price-wrap{
     grid-template-columns:1fr;
@@ -1276,96 +1221,51 @@ footer{
 
     <div class="works-grid">
 
-      <!-- Sample 1 -->
+      <!-- Sample 1: Cafe -->
       <article class="work-card reveal">
         <div class="work-preview cafe">
+          <a href="https://tekk448.github.io/roastery-cafe-komorebi/" target="_blank" rel="noopener noreferrer" aria-label="ROASTERY CAFE KOMOREBIのホームページを開く">
+            <img src="sample-cafe.png" alt="ROASTERY CAFE KOMOREBIのトップページ画像" loading="lazy">
+          </a>
           <span class="sample-label">DESIGN SAMPLE 01</span>
-          <div class="preview-window">
-            <div class="preview-top">
-              <i></i><i></i><i></i>
-            </div>
-            <div class="preview-body">
-              <div class="preview-title"></div>
-              <div class="preview-line"></div>
-              <div class="preview-line short"></div>
-              <div class="preview-block"></div>
-            </div>
-          </div>
         </div>
-
         <div class="work-info">
           <span class="work-tag">飲食店・カフェ</span>
-          <h3>COFFEE &amp; CAFE SAMPLE</h3>
-          <p>
-            お店の雰囲気やメニュー、営業時間などを
-            わかりやすく伝えるカフェ向けのデザイン。
-          </p>
-          <!-- 公開後、hrefを実際のサンプルURLに変更 -->
-          <a class="work-link" href="#contact">
-            サンプルを見る <span>→</span>
-          </a>
+          <h3>ROASTERY CAFE KOMOREBI</h3>
+          <p>自家焙煎コーヒーと手作り焼き菓子。木の温もりと自然光を感じるカフェのサイト。</p>
+          <a class="work-link" href="https://tekk448.github.io/roastery-cafe-komorebi/" target="_blank" rel="noopener noreferrer">サンプルサイトを見る <span>↗</span></a>
         </div>
       </article>
 
-      <!-- Sample 2 -->
+      <!-- Sample 2: Salon -->
       <article class="work-card reveal">
         <div class="work-preview salon">
+          <a href="https://tekk448.github.io/hair-relaxation-luce/" target="_blank" rel="noopener noreferrer" aria-label="HAIR & RELAXATION LUCEのホームページを開く">
+            <img src="sample-salon.png" alt="HAIR & RELAXATION LUCEのトップページ画像" loading="lazy">
+          </a>
           <span class="sample-label">DESIGN SAMPLE 02</span>
-          <div class="preview-window">
-            <div class="preview-top">
-              <i></i><i></i><i></i>
-            </div>
-            <div class="preview-body">
-              <div class="preview-title"></div>
-              <div class="preview-line"></div>
-              <div class="preview-line short"></div>
-              <div class="preview-block"></div>
-            </div>
-          </div>
         </div>
-
         <div class="work-info">
           <span class="work-tag">美容室・サロン</span>
-          <h3>BEAUTY SALON SAMPLE</h3>
-          <p>
-            サービス内容や料金、店舗の特徴を整理し、
-            初めてのお客様にも魅力が伝わるデザイン。
-          </p>
-          <!-- 公開後、hrefを実際のサンプルURLに変更 -->
-          <a class="work-link" href="#contact">
-            サンプルを見る <span>→</span>
-          </a>
+          <h3>HAIR &amp; RELAXATION LUCE</h3>
+          <p>木の質感や植物の緑を生かした、落ち着きのあるプライベートサロンのサイト。</p>
+          <a class="work-link" href="https://tekk448.github.io/hair-relaxation-luce/" target="_blank" rel="noopener noreferrer">サンプルサイトを見る <span>↗</span></a>
         </div>
       </article>
 
-      <!-- Sample 3 -->
+      <!-- Sample 3: Clinic -->
       <article class="work-card reveal">
         <div class="work-preview clinic">
+          <a href="https://tekk448.github.io/Chiropractic-clinic-haru/" target="_blank" rel="noopener noreferrer" aria-label="からだ整う整体院 晴のホームページを開く">
+            <img src="sample-clinic.png" alt="からだ整う整体院 晴のトップページ画像" loading="lazy">
+          </a>
           <span class="sample-label">DESIGN SAMPLE 03</span>
-          <div class="preview-window">
-            <div class="preview-top">
-              <i></i><i></i><i></i>
-            </div>
-            <div class="preview-body">
-              <div class="preview-title"></div>
-              <div class="preview-line"></div>
-              <div class="preview-line short"></div>
-              <div class="preview-block"></div>
-            </div>
-          </div>
         </div>
-
         <div class="work-info">
           <span class="work-tag">整体院・各種サービス</span>
-          <h3>LOCAL SERVICE SAMPLE</h3>
-          <p>
-            事業内容や特徴、問い合わせ方法を整理し、
-            安心感と信頼感を重視したデザイン。
-          </p>
-          <!-- 公開後、hrefを実際のサンプルURLに変更 -->
-          <a class="work-link" href="#contact">
-            サンプルを見る <span>→</span>
-          </a>
+          <h3>からだ整う整体院 晴</h3>
+          <p>清潔感のある施術空間と、安心感・信頼感を大切にした地域密着型整体院のサイト。</p>
+          <a class="work-link" href="https://tekk448.github.io/Chiropractic-clinic-haru/" target="_blank" rel="noopener noreferrer">サンプルサイトを見る <span>↗</span></a>
         </div>
       </article>
 
