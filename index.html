@@ -899,6 +899,63 @@ details[open] summary:after{content:"−"}
   font-size:13px;
 }
 
+/* Legal information */
+
+.legal-section{
+  background:var(--soft);
+}
+
+.legal-content{
+  max-width:850px;
+  margin:0 auto;
+  padding:30px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 8px 28px rgba(16,35,63,.035);
+}
+
+.legal-list{
+  margin:0;
+}
+
+.legal-item{
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.legal-item:first-child{
+  padding-top:0;
+}
+
+.legal-item:last-child{
+  border-bottom:0;
+  padding-bottom:0;
+}
+
+.legal-item dt{
+  color:var(--navy);
+  font-size:14px;
+  font-weight:800;
+}
+
+.legal-item dd{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+
+.legal-item a{
+  color:var(--blue);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
 /* Contact */
 
 .contact{
@@ -1238,6 +1295,18 @@ footer{
 
   .answer{line-height:1.9}
 
+  /* Legal information */
+
+  .legal-content{
+    padding:22px 18px;
+  }
+
+  .legal-item{
+    grid-template-columns:1fr;
+    gap:5px;
+    padding:15px 0;
+  }
+
   /* Contact */
 
   .contact{padding:60px 0}
@@ -1415,6 +1484,7 @@ footer{
       <a href="#works">制作サンプル</a>
       <a href="#price">料金</a>
       <a href="#faq">よくある質問</a>
+      <a href="#legal">特商法表記</a>
     </nav>
 
     <a class="nav-cta" href="#contact">
@@ -1883,6 +1953,90 @@ footer{
         </div>
       </details>
 
+    </div>
+  </div>
+</section>
+
+<!-- 特定商取引法に基づく表記 -->
+<section class="legal-section" id="legal">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">LEGAL INFORMATION</div>
+      <h2>特定商取引法に基づく表記</h2>
+    </div>
+
+    <div class="legal-content reveal">
+      <dl class="legal-list">
+
+        <div class="legal-item">
+          <dt>販売事業者（運営者）</dt>
+          <dd>NOVALIS WEB STUDIO</dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>連絡先（メールアドレス）</dt>
+          <dd>
+            <a href="mailto:novalis_jp@proton.me">novalis_jp@proton.me</a>
+          </dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>販売価格</dt>
+          <dd>各サービスの料金はお見積もり時に個別に提示いたします。</dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>支払い方法</dt>
+          <dd>クレジットカード等（外部決済システム Stripe）</dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>支払い時期</dt>
+          <dd>
+            契約内容およびお見積もりへの合意後、<br>
+            発行する決済リンクよりお支払いいただきます。
+          </dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>サービスの提供時期</dt>
+          <dd>
+            決済確認後、契約時に合意した制作スケジュールに基づき提供いたします。
+          </dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>キャンセル・返金について</dt>
+          <dd>
+            キャンセルおよび返金については、契約時に提示する条件に基づき対応いたします。
+          </dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>サービス対象</dt>
+          <dd>
+            事業を営む個人事業主および法人のお客様を対象としております。<br>
+            個人の私的利用を目的としたご依頼は基本的にお受けしておりません。
+          </dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>氏名・住所・電話番号について</dt>
+          <dd>
+            氏名・住所・電話番号については、お客様から<br>
+            請求があった場合に遅滞なくメールにて開示いたします。
+          </dd>
+        </div>
+
+        <div class="legal-item">
+          <dt>お問い合わせ</dt>
+          <dd>
+            NOVALIS WEB STUDIOへのお問い合わせは<br>
+            上記メールアドレスまでご連絡ください。
+          </dd>
+        </div>
+
+      </dl>
     </div>
   </div>
 </section>
